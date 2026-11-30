@@ -1,5 +1,5 @@
 <!doctype html>
-<!--secf-app--><!--build:1.1.4+2d86be1-->
+<!--secf-app--><!--build:1.1.4+7ba1118-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1042,37 +1042,35 @@ textarea {
 }
 
 
-/* Connect AI follows the existing sheet, button, and hairline list system. */
-#mcpDialog { max-width:560px; }
-#mcpDialog h2 { font-size:29px; line-height:1.1; font-weight:700; text-transform:none; letter-spacing:-.005em; color:var(--ink); }
-#mcpDialog h3 { font-size:18px; }
-.mcp-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
-#mcpDialog button, #mcpDialog a { min-height:44px; }
-.mcp-head .btn { flex:none; padding:9px 13px; }
-.mcp-section { padding-top:16px; margin-top:16px; border-top:1px solid var(--rule-soft); }
-.mcp-help { color:var(--ink-2); font-size:14px; margin:6px 0 12px; }
-.mcp-field { display:flex; gap:8px; margin-top:8px; }
-#mcpDialog input { width:100%; min-width:0; min-height:44px; background:var(--plate-2); border:1px solid var(--rule); border-radius:9px; padding:10px; font-size:16px; }
-.mcp-field .btn { flex:none; }
-.mcp-label { display:block; margin:12px 0 5px; color:var(--ink-2); font-weight:600; }
-.mcp-presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:12px 0; }
-.mcp-presets button { display:flex; align-items:center; justify-content:center; gap:8px; background:none; border:1px solid var(--rule); border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
-.mcp-presets [aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-#mcpGenerate { width:100%; margin-top:12px; }
-.mcp-keys { list-style:none; margin:10px 0 0; padding:0; }
-.mcp-key-row { display:flex; align-items:center; gap:10px; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--rule-soft); }
-.mcp-key-info { min-width:0; }
-.mcp-key-info strong,.mcp-key-info code,.mcp-key-info small { display:block; overflow-wrap:anywhere; }
-.mcp-key-info code { margin-top:3px; color:var(--ink-2); font-size:12px; }
-.mcp-key-info small { margin-top:4px; color:var(--ink-3); font-size:12px; }
-.mcp-key-row .btn { flex:none; color:var(--bad); }
-.mcp-empty { color:var(--ink-3); padding:10px 0; }
-#mcpFeedback { margin:14px 0 0; font-size:14px; }
-#mcpConfig { margin-top:8px; font-size:12px; font-variant-numeric:tabular-nums; }
-.mcp-config-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-.mcp-preview { display:inline-flex; align-items:center; color:var(--ink-2); text-underline-offset:4px; margin-top:16px; }
+/* Connect AI is built from the shared sheet parts (.d-*, .field, .seg, .btn, .link, .empty);
+   these few rules cover only what they can't: a copy row, a key row, the one-time plate. */
+#mcpDialog .field input, #mcpDialog textarea { font-size:16px; min-height:44px; min-width:0; font-variant-numeric:tabular-nums; }
+#mcpDialog .field input { padding:9px 11px; }
+#mcpDialog textarea { height:120px; margin-top:0; font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+@media (max-width:560px) { #mcpDialog textarea { font-size:16px; } }
+#mcpDialog .btn, #mcpDialog .seg button { min-height:44px; }
+.mcp-sec { margin-top:22px; padding-top:18px; border-top:1px solid var(--rule-soft); }
+.mcp-sec > .ai-lbl { display:block; }
+.mcp-row { display:flex; gap:8px; }
+.mcp-row input { flex:1; }
+#mcpDialog .mcp-row .btn { flex:none; margin-top:0; padding:11px 14px; }
+#mcpKeys { list-style:none; margin:10px 0 0; padding:0; }
+#mcpKeys .d-row { align-items:center; }
+#mcpKeys .d-row .mcp-k { min-width:0; flex:1; overflow-wrap:anywhere; text-transform:none; letter-spacing:0; font-size:14px; font-weight:600; color:var(--ink); padding-top:0; }
+#mcpKeys .d-row .mcp-k small { display:block; margin-top:2px; font-size:12px; font-weight:500; color:var(--ink-3); }
+#mcpKeys .d-row .link { flex:none; color:var(--bad); padding:12px 2px; margin:-12px 0; min-height:44px; }
+#mcpTitle { color:var(--ink); }
+#mcpDialog .mcp-seg { display:grid; grid-template-columns:repeat(4,auto); }
+@media (max-width:560px) { #mcpDialog .mcp-seg { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.mcp-seg button { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.mcp-new { margin-top:22px; padding:14px 16px 16px; background:var(--plate); border:1px solid var(--rule-soft); border-radius:14px; }
+.mcp-new > b { display:block; font-family:'Blinker', sans-serif; font-size:20px; font-weight:700; color:var(--ink); }
+.mcp-new .d-act { flex-wrap:wrap; }
+.mcp-new .d-act .btn { margin-top:0; }
+.mcp-new > :last-child { margin-bottom:0; }
+#mcpFeedback { margin:14px 0 0; font-size:14px; color:var(--ink-2); }
+#mcpFeedback.bad { color:var(--bad); font-weight:600; }
 .mcp-recovery { color:var(--warn); font-size:13px; margin-top:5px; }
-#mcpDialog input,#mcpDialog code { font-variant-numeric:tabular-nums; }
 
 /* ============ desktop rail nav ============ */
 @media (min-width:980px) {
@@ -1760,7 +1758,7 @@ dialog .btn { margin-top:8px; }
 /* ============ syllabus: a line per subject, a station per unit ============ */
 @property --p { syntax:"<percentage>"; inherits:false; initial-value:0%; }
 .syl-plate { margin-bottom:14px; }
-/* mid-sems: the one date on this page with a deadline attached */
+/* exams: the one date on this page with a deadline attached */
 .syl-mid { margin-bottom:14px; padding:14px 16px;
            background:var(--plate); border:1px solid var(--rule); border-radius:14px; }
 .syl-mid.on { border-color:var(--warn); }
@@ -2558,7 +2556,7 @@ input[type="date"] { padding:12px 14px; }
         </button>
         <button type="button" id="dropMcp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9M12 6v12"/></svg>
-          Connect AI (MCP)
+          Connect AI
         </button>
         <button type="button" id="dropProfile">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.2 20.4c.8-3.8 3.6-5.8 7.8-5.8s7 2 7.8 5.8"/></svg>
@@ -3099,30 +3097,36 @@ input[type="date"] { padding:12px 14px; }
 
 <dialog id="mcpDialog" class="sheet" aria-labelledby="mcpTitle">
  <div class="d-in">
-  <div class="mcp-head"><h2 id="mcpTitle">Connect AI (MCP)</h2><button type="button" class="btn" id="mcpClose">Close</button></div>
-  <p class="mcp-help">Your timetable and 75% maths, in the AI client you already use.</p>
-  <section class="mcp-section" aria-labelledby="mcpServerTitle"><h3 id="mcpServerTitle">Remote MCP Server URL</h3>
-   <p class="mcp-help">Add this URL in ChatGPT or Claude Web. Sign in through the Bunkr gate when prompted.</p>
-   <div class="mcp-field"><input id="mcpServerUrl" aria-label="Remote MCP server URL" readonly><button type="button" class="btn" id="mcpCopyServer">Copy</button></div>
+  <div class="grab"></div>
+  <div class="d-name" id="mcpTitle" role="heading" aria-level="2">Connect AI</div>
+  <div class="d-full">Ask ChatGPT, Claude or Cursor about your timetable and how many classes you can still skip.</div>
+  <section class="mcp-sec" aria-labelledby="mcpServerTitle"><span class="ai-lbl" id="mcpServerTitle">Server address</span>
+   <div class="field">
+    <div class="mcp-row"><input id="mcpServerUrl" aria-labelledby="mcpServerTitle" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyServer">Copy</button></div>
+    <div class="hint">Paste it into ChatGPT, Claude or another app that signs in through the browser. Sign in with Bunkr when it asks.</div></div>
   </section>
-  <section class="mcp-section" aria-labelledby="mcpKeysTitle"><h3 id="mcpKeysTitle">Personal AI Keys</h3><ul class="mcp-keys" id="mcpKeys" aria-label="Active MCP keys"></ul>
-   <div class="mcp-presets" id="mcpPresets" role="group" aria-label="AI client preset">
-    <button type="button" data-client="cursor" aria-pressed="true"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#cursor"/></svg>Cursor</button><button type="button" data-client="claude_desktop" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#claude"/></svg>Claude Desktop</button>
-    <button type="button" data-client="chatgpt" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#chatgpt"/></svg>ChatGPT</button><button type="button" data-client="custom" aria-pressed="false">Custom</button>
-   </div>
-   <label class="mcp-label" for="mcpKeyName">Key name</label><input id="mcpKeyName" maxlength="60" value="Cursor Key" autocomplete="off">
-   <button type="button" class="btn pri" id="mcpGenerate">Generate New AI Key</button>
+  <section class="mcp-sec" aria-labelledby="mcpKeysTitle"><span class="ai-lbl" id="mcpKeysTitle">AI keys</span>
+   <ul id="mcpKeys" aria-labelledby="mcpKeysTitle"></ul>
   </section>
-  <section class="mcp-section" id="mcpNewKey" hidden aria-labelledby="mcpNewTitle"><h3 id="mcpNewTitle">Copy your key now.</h3>
-   <p class="mcp-help">This is the only time the full key is shown. Keep it private. Revoke it above if you stop using the connection.</p>
-   <label class="mcp-label" for="mcpKeyUrl">One-Click Key URL</label><div class="mcp-field"><input id="mcpKeyUrl" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyUrl">Copy URL</button></div>
-   <label class="mcp-label" for="mcpRaw">Raw Bearer Key</label><div class="mcp-field"><input id="mcpRaw" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyRaw">Copy key</button></div>
-   <label class="mcp-label" for="mcpConfig">Client JSON Config</label><textarea id="mcpConfig" readonly spellcheck="false"></textarea>
-   <div class="mcp-config-actions"><button type="button" class="btn" id="mcpCopyCursor">Copy Cursor JSON</button><button type="button" class="btn" id="mcpCopyDesktop">Copy Claude Desktop JSON</button></div>
-   <p class="mcp-help">The Claude Desktop config uses the mcp-remote bridge and requires Node.js on your computer.</p>
+  <section class="mcp-sec" aria-labelledby="mcpMakeTitle"><span class="ai-lbl" id="mcpMakeTitle">New key</span>
+   <div class="ai-pick">
+    <div class="seg mcp-seg" id="mcpPresets" role="group" aria-label="App to connect">
+     <button type="button" data-client="cursor" aria-pressed="true"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#cursor"/></svg>Cursor</button><button type="button" data-client="claude_desktop" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#claude"/></svg>Claude Desktop</button><button type="button" data-client="chatgpt" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#chatgpt"/></svg>ChatGPT</button><button type="button" data-client="custom" aria-pressed="false">Custom</button>
+    </div></div>
+   <div class="field"><label for="mcpKeyName">Key name</label><input id="mcpKeyName" maxlength="60" value="Cursor Key" autocomplete="off"></div>
+   <div class="d-act"><button type="button" class="btn pri" id="mcpGenerate">Create key</button></div>
   </section>
+  <div class="mcp-new" id="mcpNewKey" hidden role="group" aria-labelledby="mcpNewTitle"><b id="mcpNewTitle">Copy your key now</b>
+   <p class="d-note">This is the only time the full key is shown. Keep it private. Revoke it above if you stop using the connection.</p>
+   <div class="field"><label for="mcpRaw">Key</label><div class="mcp-row"><input id="mcpRaw" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyRaw">Copy</button></div></div>
+   <div class="field"><label for="mcpKeyUrl">Key link</label><div class="mcp-row"><input id="mcpKeyUrl" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyUrl">Copy</button></div>
+    <div class="hint">The link contains your key, so treat it like a password.</div></div>
+   <div class="field"><label for="mcpConfig">Setup file</label><textarea id="mcpConfig" readonly spellcheck="false"></textarea></div>
+   <div class="d-act"><button type="button" class="btn" id="mcpCopyCursor">Copy for Cursor</button><button type="button" class="btn" id="mcpCopyDesktop">Copy for Claude Desktop</button></div>
+   <p class="d-note">Claude Desktop needs Node.js installed on your computer.</p>
+  </div>
   <p id="mcpFeedback" role="status" aria-live="polite"></p>
-  <a class="mcp-preview" href="/oauth.html" target="_blank" rel="noopener">Preview OAuth Screen</a>
+  <div class="d-act"><button type="button" class="btn" id="mcpClose">Close</button></div>
  </div>
 </dialog>
 
@@ -3922,48 +3926,92 @@ const SYL = {
   ]},
 };
 
-/* Mid-semester exams, as announced for the section. ponytail: written in here, so the
-   end-sem needs a deploy; a CR-set exam row (like term.sem_end) if exams start moving.
-   papers is the date sheet (Dr. Tanuja Nautiyal, Incharge Examinations, 29 Sep 2026),
-   IT's row only: CSE and ECE share every paper but Thursday's, and the Civil/ME and
-   AIML rows are other branches' subjects. EVS is internal-only, so it has no paper. */
-const MIDSEM = { from:"2026-10-05", to:"2026-10-10", units:[0, 1], start:600, end:690,
-  papers:[
-    { iso:"2026-10-05", k:"SMT" },
-    { iso:"2026-10-06", k:"PPS" },
-    { iso:"2026-10-07", k:"PHL" },
-    { iso:"2026-10-08", k:"BEE" },
-    { iso:"2026-10-09", k:"EM"  },
-    { iso:"2026-10-10", k:"CSL" },
-  ] };
-const MID_HOURS = "10:00–11:30";
-const paperOf = k => MIDSEM.papers.find(p => p.k === k) || null;
-/* a unit is on the mid-sem if the exam covers it and, asked of a subject, that subject sits a paper */
-const isMid = (u, k) => MIDSEM.units.includes(u) && (k == null || !!paperOf(k));
-/* before (with days to go), on, or over — asked of a date, and optionally a minute of
-   that day, so demo() can pin it. Over means the last paper has been written. */
-function midState(iso, min) {
-  if (iso > MIDSEM.to || iso === MIDSEM.to && min != null && min >= MIDSEM.end) return { s:"over" };
-  if (iso >= MIDSEM.from) return { s:"on" };
-  return { s:"before", days: Math.round((fromISO(MIDSEM.from) - fromISO(iso)) / 864e5) };
+/* Exams come from the server (supabase/16-exams.sql), so a new exam, a moved date or a
+   timetable of papers is a row edited in the dashboard, never a deploy. The cache keeps a
+   phone with no signal agreeing with everyone else. Network data is untrusted: cleanExams
+   keeps only what it can prove is a real exam, and never throws on junk. An expired row is
+   kept too, not live: its days stay closed, or every past mark around them would move. */
+const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+/* a real calendar date, not just a shape: 2026-02-30 and 2026-13-01 are not dates */
+function validISO(s) {
+  if (typeof s !== "string" || !ISO_RE.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number), t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
 }
-/* where one paper stands at a moment: done, now (being written), today (still to
-   start), or later with whole days to go */
-function paperState(p, iso, min) {
-  if (iso > p.iso || iso === p.iso && min >= MIDSEM.end) return { s:"done" };
-  if (iso === p.iso) return min >= MIDSEM.start ? { s:"now", left: MIDSEM.end - min } : { s:"today", left: MIDSEM.start - min };
+const isoDays = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+function cleanExams(rows) {
+  if (!Array.isArray(rows)) return [];
+  const out = [];
+  rows.forEach(r => {
+    try {
+      if (!r || typeof r !== "object") return;
+      const from = r.from_date, to = r.to_date, showFrom = r.show_from;
+      if (!validISO(from) || !validISO(to) || !validISO(showFrom) || from > to || isoDays(to) - isoDays(from) > 45) return;
+      let units = Array.isArray(r.units) ? [...new Set(r.units.filter(u => Number.isInteger(u) && u >= 0 && u <= 3))].sort((a, b) => a - b) : [];
+      if (!units.length) units = [0, 1, 2, 3];
+      const timed = Number.isInteger(r.start_min) && Number.isInteger(r.end_min) && r.start_min >= 0 && r.start_min < r.end_min && r.end_min <= 1440;
+      const papers = (Array.isArray(r.papers) ? r.papers : []).filter(p => p && typeof p === "object" && validISO(p.iso)
+          && p.iso >= from && p.iso <= to && typeof p.k === "string" && Object.hasOwn(SUB, p.k) && Object.hasOwn(SYL, p.k) && !SUB[p.k].lab)
+        .map(p => ({ iso: p.iso, k: p.k })).sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0)
+        .filter((p, i, a) => !i || p.iso !== a[i - 1].iso);
+      out.push({ live: r.live === true, name: (typeof r.name === "string" && r.name.trim().slice(0, 40)) || "Exams",
+        from, to, showFrom, units, start: timed ? r.start_min : null, end: timed ? r.end_min : null, papers });
+    } catch (e) {}
+  });
+  return out;
+}
+/* The exam the UI is about, for a date (the phone's today unless asked): the first row
+   that has papers and whose show-from..last-day window holds that date. The date test is
+   here, not only in the server's `live` flag, so a phone that was offline when an exam
+   ended drops it by itself. null means no exam UI anywhere. */
+function liveExam(iso = nowISO()) {
+  return exams.find(x => x.live && x.papers.length && x.showFrom <= iso && iso <= x.to) || null;
+}
+const paperOf = (x, k) => x.papers.find(p => p.k === k) || null;
+/* "Units I–IV", "Units I–II", "Unit III", or a list when they are not one run */
+function unitsText(units) {
+  const u = units.map(n => ROMAN[n]);
+  if (u.length === 1) return "Unit " + u[0];
+  const run = units.every((n, i) => !i || n === units[i - 1] + 1);
+  return "Units " + (run ? u[0] + "–" + u[u.length - 1] : u.join(", "));
+}
+/* a unit is on the exam if the exam covers it and, asked of a subject, that subject sits a paper */
+const isExamUnit = (x, u, k) => x.units.includes(u) && (k == null || !!paperOf(x, k));
+/* the live exam while a paper is still to be written (not the minute after the last one) */
+const examOpen = () => { const x = liveExam(); return x && nextPaper(nowISO(), nowMin(), x) ? x : null; };
+/* the per-unit tag. An exam on all four units would tag every unit, which says nothing. */
+const unitTag = (u, k) => { const x = examOpen(); return x && x.units.length < 4 && isExamUnit(x, u, k) ? x.name : null; };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/* "17–30 Dec", or "28 Dec–3 Jan" across a month, or one day */
+function examRange(x) {
+  const a = x.from.split("-"), b = x.to.split("-"), da = +a[2], db = +b[2];
+  if (x.from === x.to) return db + " " + MON[b[1] - 1];
+  return a[1] === b[1] ? da + "–" + db + " " + MON[b[1] - 1] : da + " " + MON[a[1] - 1] + "–" + db + " " + MON[b[1] - 1];
+}
+const clock = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+/* the hours a paper runs, only when the exam row says them — "" otherwise */
+const examHours = x => x.start != null ? clock(x.start) + "–" + clock(x.end) : "";
+/* where one paper stands at a moment: done, now (being written), today (still to start
+   — or, with no times, all day), or later with whole days to go. Without times a paper
+   is done only the day after. */
+function paperState(p, iso, min, x) {
+  const timed = x.start != null;
+  if (iso > p.iso || timed && iso === p.iso && min >= x.end) return { s:"done" };
+  if (iso === p.iso) return timed && min >= x.start ? { s:"now", left: x.end - min } : { s:"today", left: timed ? x.start - min : null };
   return { s:"later", days: Math.round((fromISO(p.iso) - fromISO(iso)) / 864e5) };
 }
-/* the paper that decides what to revise: the one being written, else the next. null once all are done */
-function nextPaper(iso, min) {
-  for (const p of MIDSEM.papers) { const st = paperState(p, iso, min); if (st.s !== "done") return Object.assign({ p }, st); }
+/* the paper that decides what to revise: the one being written, else the next. null once
+   all are done, or when no exam is live. */
+function nextPaper(iso, min, x = liveExam(iso)) {
+  if (!x) return null;
+  for (const p of x.papers) { const st = paperState(p, iso, min, x); if (st.s !== "done") return Object.assign({ p, x }, st); }
   return null;
 }
 const hm = m => m < 60 ? m + "m" : Math.floor(m / 60) + "h" + (m % 60 ? " " + m % 60 + "m" : "");
 /* how long until a paper, in words that fit a pill: "in 6 days", "tomorrow", "10:00, in 1h 20m" */
 function paperWhen(st) {
-  if (st.s === "now") return "till 11:30";
-  if (st.s === "today") return "10:00, in " + hm(st.left);
+  if (st.s === "now") return "till " + clock(st.x.end);
+  if (st.s === "today") return st.left == null ? "today" : clock(st.x.start) + ", in " + hm(st.left);
   if (st.s === "later") return st.days === 1 ? "tomorrow" : "in " + st.days + " days";
   return "done";
 }
@@ -4275,10 +4323,19 @@ function renderToday() {
   const iso = isoOf(new Date());
   const rail = document.getElementById("todayRail");
   if (examOn(iso)) {
-    document.getElementById("todayHead").textContent = "Exam Hall Pass";
+    /* the Hall Pass is for a day with a paper; a gap day (or a day shut for exams the
+       server no longer lists) has nothing to show but the way back */
+    const x = liveExam(iso), p = x && x.papers.find(q => q.iso === iso);
+    document.getElementById("todayHead").textContent = p ? "Exam Hall Pass" : "No classes today";
     rail.textContent = "";
     rail.classList.add("no-rail");
-    rail.appendChild(examDetails(iso));
+    if (p) rail.appendChild(examDetails(iso, x, p));
+    else {
+      const e = el("div", "empty");
+      e.appendChild(el("b", null, x ? "No paper today" : "Exams"));
+      e.appendChild(document.createTextNode(x ? "No classes during " + x.name + ". Nothing to mark." : "No classes on exam days. Nothing to mark."));
+      rail.appendChild(e);
+    }
   } else {
     rail.classList.remove("no-rail");
     rail.style.paddingLeft = "";
@@ -4320,8 +4377,9 @@ function renderPlate() {
   const now = nowMin(), di = new Date().getDay() - 1, todayIso = isoOf(new Date());
   const day = di >= 0 && di < 6 ? DAYS[di] : null;
   const hol = gazettedOn(todayIso);
-  /* a mid-sem day: today's paper, or {} on the odd exam-week day without one */
-  const exam = examOn(todayIso) ? (MIDSEM.papers.find(p => p.iso === todayIso) || {}) : null;
+  /* an exam day: today's paper, or {} on a gap day (or a closed one with no live exam) */
+  const ex = liveExam(todayIso);
+  const exam = examOn(todayIso) ? ((ex && ex.papers.find(p => p.iso === todayIso)) || {}) : null;
 
   let current = null, next = null, nextDay = day;
   if (day && !hol && !exam) {
@@ -4346,18 +4404,18 @@ function renderPlate() {
   plate.appendChild(row);
 
   if (exam) {
-    const k = exam.k, st = k ? paperState(exam, todayIso, now) : null;
+    const k = exam.k, st = k ? paperState(exam, todayIso, now, ex) : null;
     plate.dataset.line = lineOf(k);
-    row.appendChild(el("span", "badge", !st ? "Mid-sems" : st.s === "now" ? "Paper on" : st.s === "done" ? "Paper done" : "Paper today"));
+    row.appendChild(el("span", "badge", !st ? (ex ? ex.name : "Exams") : st.s === "now" ? "Paper on" : st.s === "done" ? "Paper done" : "Paper today"));
     if (st && st.s === "now") { when.appendChild(el("b", null, String(st.left))); when.appendChild(document.createTextNode(" min left")); }
-    else when.textContent = st && st.s === "today" ? "in " + hm(st.left) : shortDay;
-    plate.appendChild(el("h1", null, k ? SUB[k].name : "Mid-sem week"));
-    plate.appendChild(el("div", "who", k ? SUB[k].code + " · " + MID_HOURS + " · Units I–II" : "No paper today, and no classes."));
+    else when.textContent = st && st.s === "today" && st.left != null ? "in " + hm(st.left) : shortDay;
+    plate.appendChild(el("h1", null, k ? SUB[k].name : ex ? ex.name : "Exams"));
+    plate.appendChild(el("div", "who", k ? [SUB[k].code, examHours(ex), unitsText(ex.units)].filter(Boolean).join(" · ") : "No paper today, and no classes."));
     if (st && st.s === "now") {
       const g = el("div", "gauge"), track = el("div", "track"), fill = el("i");
-      fill.style.width = Math.round((now - MIDSEM.start) / (MIDSEM.end - MIDSEM.start) * 100) + "%";
+      fill.style.width = Math.round((now - ex.start) / (ex.end - ex.start) * 100) + "%";
       track.appendChild(fill); g.appendChild(track);
-      g.appendChild(el("span", null, "till 11:30"));
+      g.appendChild(el("span", null, "till " + clock(ex.end)));
       plate.appendChild(g);
     }
   } else if (hol) {
@@ -4850,8 +4908,14 @@ function buildHolidays() {
 }
 buildHolidays();
 const gazettedOn = iso => (HOLIDAYS[iso] || []).filter(h => h.gaz)[0];
-/* Mid-sem week sits papers, not classes: nothing to attend, mark, count or be reminded of */
-const examOn = iso => iso >= MIDSEM.from && iso <= MIDSEM.to;
+/* Exam days sit papers, not classes: nothing to attend, mark, count or be reminded of.
+   The server's rows (supabase/16-exams.sql) say which; the cache keeps a phone with no signal in step. */
+let exams = cleanExams((() => { try { return JSON.parse(localStorage.getItem("bunkr-exams")); } catch (e) { return null; } })());
+/* The 2026 mid-sems, kept in the app because attendance already marked around them was
+   counted with those days closed. Deleting this turns 5-10 Oct back into classes and moves
+   everyone's past attendance, whatever the exams table holds. */
+const EXAM_DAYS_FALLBACK = [["2026-10-05", "2026-10-10"]];
+const examOn = iso => EXAM_DAYS_FALLBACK.some(([a, b]) => iso >= a && iso <= b) || exams.some(x => iso >= x.from && iso <= x.to);
 const closedOn = iso => gazettedOn(iso) || examOn(iso);
 
 /* Restricted on paper, shut in practice. The university order only fixes the gazetted
@@ -5008,9 +5072,9 @@ let att = readAtt("adgips-att");                 /* signed out until adoptUser s
 const saveAtt = () => { try { localStorage.setItem(nsKey("adgips-att"), JSON.stringify(att)); } catch (e) {} };
 
 function demo() {                                   // run demo() in the console to check the 75% math
-  const wasTarget = targetPct;
+  const wasTarget = targetPct, keptExams = exams;
   targetPct = 75;
-  const ok = (x, y, m) => { if (x !== y) { targetPct = wasTarget; throw new Error(m + ": got " + x + ", want " + y); } };
+  const ok = (x, y, m) => { if (x !== y) { targetPct = wasTarget; exams = keptExams; throw new Error(m + ": got " + x + ", want " + y); } };
   const segs = segmentsFor(0);                      // Monday: free 8:15, then five classes
   ok(segs[0].kind, "free", "a free first period stays on the rail");
   ok(segs.some(s => s.kind === "lunch"), true, "lunch sits on the rail");
@@ -5178,31 +5242,72 @@ function demo() {                                   // run demo() in the console
   ok(sylFind("precis")[0].k, "CSL", "search ignores accents: precis finds Précis");
   ok(sylFind("thevenin")[0].k, "BEE", "...and apostrophes do not get in the way");
   ok(sylFind("zzzz").length, 0, "a word in no topic finds nothing");
-  ok(midState("2026-09-21").days, 14, "mid-sems are 14 days out on 21 Sep");
-  ok(midState("2026-10-07").s, "on", "...running on 7 Oct");
-  ok(midState("2026-10-11").s, "over", "...and over after the 10th");
-  ok(midState("2026-10-10", 700).s, "over", "...or once Saturday's paper is handed in");
-  /* the date sheet: IT's papers only, one a day, each a subject we actually have */
-  ok(MIDSEM.papers.map(p => p.k).join(), "SMT,PPS,PHL,BEE,EM,CSL", "the date sheet is IT's row: SMT, PPS, Physics, BEE, Mechanics, Comm Skills");
-  ok(MIDSEM.papers.every(p => SUB[p.k] && SYL[p.k] && !SUB[p.k].lab), true, "every paper is a theory subject with a syllabus");
-  ok(new Set(MIDSEM.papers.map(p => p.iso)).size, 6, "...one a day, 5 to 10 Oct");
-  ok(paperOf("EVSL"), null, "EVS is internal-only, so it sits no mid-sem");
-  ok(isMid(0, "EVSL") || !isMid(1, "PPS"), false, "...and only subjects with a paper get their units tagged");
-  ok(nextPaper("2026-09-29", 600).days, 6, "on 29 Sep the first paper is 6 days out");
-  ok(nextPaper("2026-09-29", 600).p.k, "SMT", "...and it is SMT");
-  ok(nextPaper("2026-10-06", 540).s + nextPaper("2026-10-06", 540).left, "today60", "an hour before PPS it is today, 60 minutes out");
-  ok(nextPaper("2026-10-06", 630).s, "now", "at 10:30 PPS is being written");
-  ok(nextPaper("2026-10-06", 700).p.k, "PHL", "after 11:30 the next paper is Physics");
-  ok(nextPaper("2026-10-10", 690), null, "and after the last one there is nothing left to count down to");
-  ok(aiPrompt("SMT", "mid", "notes").includes("5 October"), true, "the mid-sem AI question carries the paper's date");
+  /* exams: server rows, shown and dropped by date. Fixtures replace `exams` and put it back. */
+  exams = [];
+  ok(nextPaper("2026-10-06", 600), null, "with no exams there is no paper to count down to");
+  ok(liveExam("2026-10-06"), null, "...and no live exam, so no exam UI at all");
+  ok(["2026-10-05", "2026-10-08", "2026-10-10"].every(examOn), true, "5-10 Oct stay closed even with no exam rows (the built-in fallback)");
+  ok(examOn("2026-10-11") || examOn("2026-10-04"), false, "...and the days either side are classes");
+  ok(examOn("2026-12-18"), false, "an end-sem day is a class day until a row says otherwise");
+  ok(bestDays("2026-10-05", 6).length, 0, "the fallback days offer no day to bunk");
+  const raw = o => Object.assign({ id:"t", name:"End-sems", from_date:"2026-12-17", to_date:"2026-12-30", show_from:"2026-11-30", units:[0, 1, 2, 3],
+    start_min:null, end_min:null, live:true, papers:[{ iso:"2026-12-17", k:"PPS" }, { iso:"2026-12-19", k:"PHL" }, { iso:"2026-12-30", k:"EM" }] }, o);
+  exams = cleanExams([raw()]);
+  ok(exams.length, 1, "a well-formed live row is kept");
+  const x = exams[0], timed = cleanExams([raw({ start_min:600, end_min:690 })])[0];
+  ok(liveExam("2026-11-29"), null, "before show_from there is no exam");
+  ok(liveExam("2026-11-30") === x, true, "from show_from it is live, before the first paper");
+  ok(nextPaper("2026-11-30", 600).days, 17, "...and the first paper is 17 days out");
+  ok(liveExam("2026-12-18") === x && !x.papers.some(p => p.iso === "2026-12-18"), true, "a gap day is inside the exam but has no paper (no Hall Pass)");
+  ok(nextPaper("2026-12-18", 600).p.k + nextPaper("2026-12-18", 600).days, "PHL1", "...and counts down to Physics, 1 day out");
+  ok(examOn("2026-12-16") || !examOn("2026-12-18") || !examOn("2026-12-30"), false, "the exam row closes its own days, 17-30 Dec, and not the day before");
+  ok(liveExam("2026-12-30") === x && nextPaper("2026-12-30", 1200).p.k, "EM", "on the last day it is still live, with the last paper to come");
+  ok(liveExam("2026-12-31"), null, "the day after to_date it is gone, even though the row was cached as live");
+  exams = cleanExams([raw({ live:false })]);
+  ok(liveExam("2026-12-18"), null, "a row the server marks not live shows nothing");
+  ok(examOn("2026-12-18"), true, "...but its days stay closed, so an expired exam never moves past attendance");
+  ok(cleanExams([raw({ live:"true" })])[0].live, false, "live is only ever the server's true");
+  exams = [x];
+  ok(paperState(x.papers[0], "2026-12-17", 1300, x).s, "today", "with no times a paper is today all day, even at 21:40");
+  ok(paperState(x.papers[0], "2026-12-17", 1300, x).left, null, "...with no minutes to count");
+  ok(paperState(x.papers[0], "2026-12-18", 0, x).s, "done", "...and done only the next day");
+  ok(examHours(x) + paperWhen(Object.assign({ x }, paperState(x.papers[0], "2026-12-17", 600, x))), "today", "an exam with no times prints no hours");
+  ok(paperState(timed.papers[0], "2026-12-17", 540, timed).left, 60, "with times, an hour before it is today, 60 minutes out");
+  ok(paperState(timed.papers[0], "2026-12-17", 630, timed).s, "now", "...at 10:30 it is being written");
+  ok(paperState(timed.papers[0], "2026-12-17", 690, timed).s, "done", "...and done when it ends");
+  ok(examHours(timed), "10:00–11:30", "the hours come from the row's minutes");
+  ok(examRange(x) + "|" + unitsText(x.units) + "|" + unitsText([0, 1]) + "|" + unitsText([0, 2]) + "|" + unitsText([2]), "17–30 Dec|Units I–IV|Units I–II|Units I, III|Unit III", "dates and units read from the row");
+  ok(isExamUnit(x, 0, "PPS") && !isExamUnit(x, 0, "EVSL"), true, "only subjects with a paper get their units tagged");
+  const pr = aiPrompt("PPS", "exam", "notes", false, x);
+  ok(pr.includes("My exam (End-sems) is on") && pr.includes("17 December"), true, "the exam AI question carries the paper's date");
+  ok(pr.includes("10:00"), false, "...and no hours when the row has none");
+  ok(aiPrompt("PPS", "exam", "notes", false, timed).includes("10:00–11:30"), true, "...but the hours when it has them");
+  ok(aiPrompt("PPS", "exam", "notes", false, null).includes("The full syllabus:"), true, "with no live exam the exam scope is the whole subject");
+  ok(aiPrompt("PPS", 0, "notes", false, x).includes("My exam") || aiPrompt("PPS", "all", "notes", false, x).includes("My exam"), false, "one unit or the whole subject is never called the exam");
+  ok(aiPrompt("EVSL", "exam", "explain", false, x).includes("no end-term paper"), true, "EVS says it has no end-term paper");
+  ok(bestDays("2026-10-05", 6).length, 0, "exam days still offer no day to bunk");
+  const bad = [null, "x", 5, [], {}, raw({ from_date:"2026-02-30" }), raw({ to_date:"nope" }), raw({ to_date:"2026-12-01" }),
+    raw({ to_date:"2027-03-01" }), raw({ show_from:"" })];
+  let threw = false;
+  try { cleanExams(7); cleanExams({ length:1 }); cleanExams([{ papers:5 }, { get live() { throw 1; } }]); } catch (e) { threw = true; }
+  ok(threw, false, "cleanExams never throws on junk");
+  ok(cleanExams(bad).length, 0, "junk rows are dropped whole");
+  const odd = cleanExams([raw({ units:[3, "1", 9, 1, 1, -1], start_min:700, end_min:600, name:"E".repeat(60),
+    papers:[{ iso:"2026-12-19", k:"PHL" }, { iso:"2026-12-17", k:"PPS" }, { iso:"2026-12-17", k:"EM" }, { iso:"2026-12-18", k:"nope" },
+      { iso:"2026-12-18", k:"__proto__" }, { iso:"2026-12-18", k:"constructor" }, { iso:"2026-12-18", k:"PHP" }, { iso:"2026-12-31", k:"BEE" },
+      { iso:"bad", k:"BEE" }, null, 5, { iso:"2026-12-20" }] })])[0];
+  ok(odd.papers.map(p => p.iso + p.k).join(), "2026-12-17PPS,2026-12-19PHL", "papers: unknown subjects, __proto__, labs, out-of-range and bad dates go; one per day, in date order");
+  ok(odd.units.join(), "1,3", "units keep only the integers 0-3");
+  ok(odd.start === null && odd.end === null && odd.name.length === 40, true, "a bad time pair is dropped together; a long name is cut to 40");
+  ok(cleanExams([raw({ units:"all" })])[0].units.length, 4, "units that are not a list mean all four");
+  exams = keptExams;
+
   /* best day to bunk: a Friday joins the weekend, exams are never offered */
   ok(freeDay("2026-09-26"), true, "a Saturday holds no class");
-  ok(bestDays("2026-10-05", 6).length, 0, "mid-sem week offers no day to bunk");
   ok(daysOffLeft({}, "2026-09-22", null), 0, "with no room in any subject, no day can be taken");
   ok(SYL_OF.PHP, "PHL", "the Physics lab reads the Physics syllabus");
   ok(aiPrompt("PHL", 1, "notes").includes("Kepler"), true, "the AI question carries the unit's real topics");
   ok(/Kleppner|Aarav|%/.test(aiPrompt("PHL", "all", "practice")), false, "...and nothing else: no textbook, no name, no marks");
-  ok(aiPrompt("EVSL", "mid", "explain").includes("no end-term paper"), true, "EVS says it has no end-term paper");
   ok(aiPrompt("PHL", 1, "pdf", true).includes("PDF") && aiPrompt("PHL", 1, "pdf", true).includes("cite"), true, "a full PDF, from the web, asks for both");
   ok(aiPrompt("PHL", 1, "notes", false).includes("cite"), false, "...and the web is only asked for when switched on");
   ok(Object.values(SYL_OF).every(k => SYL[k]), true, "every lab maps to a subject that has a syllabus");
@@ -5591,12 +5696,13 @@ function renderAttendance() {
     e.appendChild(document.createTextNode("Institute closed. Nothing to mark."));
     rail.appendChild(e);
   } else if (examOn(iso)) {
-    note.appendChild(el("b", null, " · mid-sems"));
+    /* a paper day names the paper; any other exam day, past or not, just says Exams */
+    const x = liveExam(iso), p = x && x.papers.find(q => q.iso === iso);
+    note.appendChild(el("b", null, " · " + (x ? x.name : "exams")));
     rail.textContent = ""; rail.style.paddingLeft = "0";
     const e = el("div", "empty");
-    const p = MIDSEM.papers.find(x => x.iso === iso);
-    e.appendChild(el("b", null, p ? SUB[p.k].short + " paper" : "Mid-sem week"));
-    e.appendChild(document.createTextNode("No classes during mid-sems. Nothing to mark."));
+    e.appendChild(el("b", null, p ? SUB[p.k].short + " paper" : "Exams"));
+    e.appendChild(document.createTextNode("No classes on exam days. Nothing to mark."));
     rail.appendChild(e);
   } else if (!day || !day.items.length) {
     rail.textContent = ""; rail.style.paddingLeft = "0";
@@ -5913,7 +6019,7 @@ function classesOn(iso, di) {
 function daysOffLeft(room, from, skip) {
   const left = Object.assign({}, room), pool = [];
   classDays(from, semEnd).forEach(({ iso, di }) => {
-    if (iso === skip || (iso >= MIDSEM.from && iso <= MIDSEM.to)) return;
+    if (iso === skip || examOn(iso)) return;
     const { miss, n } = classesOn(iso, di);
     if (n) pool.push(miss);
   });
@@ -5942,7 +6048,7 @@ function bestDays(fromIso, span) {
   const end = fromISO(fromIso); end.setDate(end.getDate() + (span || 7) - 1);
   const out = [];
   classDays(fromIso, isoOf(end)).forEach(({ iso, di }) => {
-    if (iso >= MIDSEM.from && iso <= MIDSEM.to) return;        /* exams are not a day to skip */
+    if (examOn(iso)) return;        /* exams are not a day to skip */
     const { miss, n, unknown } = classesOn(iso, di);
     if (!n) return;
     const ks = Object.keys(miss);
@@ -5978,12 +6084,12 @@ const tomorrowISO = () => { const d = new Date(); d.setDate(d.getDate() + 1); re
 const dayWord = iso => fromISO(iso).toLocaleDateString("en-IN", { weekday:"short" });
 const dayDate = iso => iso === tomorrowISO() ? "Tomorrow" : fromISO(iso).toLocaleDateString("en-IN", { day:"numeric", month:"short" });
 
-/* Today's one-liners: mid-sems, and the day this week a skip costs least */
+/* Today's one-liners: the exam, and the day this week a skip costs least */
 function renderTodayPills() {
   const box = document.getElementById("midBox");
   if (!box) return;
   box.textContent = "";
-  const mid = midPill();
+  const mid = examPill();
   if (mid) box.appendChild(mid);
   const days = bestDays(tomorrowISO(), 7);
   if (!days.length) return;
@@ -7101,6 +7207,16 @@ async function loadCR() {
   hol.forEach(h => { crHolidays[h.on_date] = { kind: h.kind, name: h.name }; });
   crSemEnd = term.length ? term[0].sem_end : null;
   applyCR();
+}
+/* ---- exams, posted from the dashboard (supabase/16-exams.sql). Read by everyone, signed in
+   or not. A failure of any kind (table not made yet, no signal) keeps the cached copy, and
+   never reaches the other loads or the boot. An empty list is an answer, and replaces it. */
+async function loadExams() {
+  const rows = await call("/rest/v1/exams_now?select=id,name,from_date,to_date,show_from,units,start_min,end_min,papers,live");
+  if (!Array.isArray(rows)) return;
+  exams = cleanExams(rows);
+  try { localStorage.setItem("bunkr-exams", JSON.stringify(rows)); } catch (e) {}
+  renderMonths(); renderAll(); renderExam();
 }
 async function crUpsert(table, row) {
   const t = await token();
@@ -9036,18 +9152,18 @@ function sylStations(k) {
   return line;
 }
 
-/* Units I and II of one subject, as the CR has ticked them: what its paper covers */
-function midCover(k) {
+/* The covered units of one subject, as the CR has ticked them: what its paper covers */
+function examCover(x, k) {
   let d = 0, n = 0;
-  MIDSEM.units.forEach(u => { const x = sylUnit(k, u); d += x.d; n += x.n; });
+  x.units.forEach(u => { const c = sylUnit(k, u); d += c.d; n += c.n; });
   return { d, n };
 }
 
 /* The countdown to the paper that matters now, as a big number and what it counts to */
 function paperCount(nx) {
-  const r = el("div", "r"), s = SUB[nx.p.k].short;
-  const [big, small] = nx.s === "now" ? ["Now", s + " till 11:30"]
-    : nx.s === "today" ? [hm(nx.left), "to " + s + " at 10:00"]
+  const r = el("div", "r"), s = SUB[nx.p.k].short, x = nx.x;
+  const [big, small] = nx.s === "now" ? ["Now", s + " till " + clock(x.end)]
+    : nx.s === "today" ? (nx.left == null ? ["Today", s + " paper"] : [hm(nx.left), "to " + s + " at " + clock(x.start)])
     : [String(nx.days), (nx.days === 1 ? "day to " : "days to ") + s];
   r.appendChild(el("b", null, big));
   r.appendChild(el("span", null, small));
@@ -9055,12 +9171,12 @@ function paperCount(nx) {
 }
 
 /* The date sheet: a row a paper, in the order they are written. Each row opens that
-   subject's syllabus on Unit I. cover: show how much of Units I–II the class has done. */
-function paperList(iso, min, cover) {
-  const nx = nextPaper(iso, min);
+   subject's syllabus on its first covered unit. cover: show how much the class has done. */
+function paperList(x, iso, min, cover) {
+  const nx = nextPaper(iso, min, x);
   const list = el("div", "ds-list");
-  MIDSEM.papers.forEach(p => {
-    const st = paperState(p, iso, min), s = SUB[p.k];
+  x.papers.forEach(p => {
+    const st = paperState(p, iso, min, x), s = SUB[p.k];
     const row = el("button", "ds-row " + st.s + (nx && nx.p === p ? " next" : ""));
     row.type = "button"; row.dataset.line = s.line;
     const when = el("div", "ds-when");
@@ -9076,38 +9192,39 @@ function paperList(iso, min, cover) {
     m.appendChild(el("div", "ds-full", s.name));
     let say = "";
     if (cover) {
-      const c = midCover(p.k);
+      const c = examCover(x, p.k);
       say = c.d + " of " + c.n + " covered";
-      m.appendChild(el("div", "ds-cov", "Units I–II · " + say));
+      m.appendChild(el("div", "ds-cov", unitsText(x.units) + " · " + say));
     }
     row.appendChild(m);
     const v = st.s === "done" ? "Done" : st.s === "now" ? "Now" : st.s === "today" ? "Today"
       : st.days === 1 ? "Tomorrow" : st.days + " days";
     row.appendChild(el("span", "ds-v", v));
-    row.setAttribute("aria-label", s.name + ", " + paperDay(p.iso) + ", " + MID_HOURS + ", " + v
+    row.setAttribute("aria-label", s.name + ", " + paperDay(p.iso) + ", " + (examHours(x) ? examHours(x) + ", " : "") + v
       + (say ? ", " + say : "") + ". Open the syllabus");
-    row.addEventListener("click", () => openSyllabus(p.k, MIDSEM.units[0]));
+    row.addEventListener("click", () => openSyllabus(p.k, x.units[0]));
     list.appendChild(row);
   });
   return list;
 }
 
-/* The mid-sem card on the Syllabus tab: the countdown, then the whole date sheet.
-   null once the last paper is written. */
-function midCard() {
-  const iso = nowISO(), min = nowMin(), st = midState(iso, min), nx = nextPaper(iso, min);
-  if (st.s === "over" || !nx) return null;
-  const card = el("div", "syl-mid" + (st.s === "on" ? " on" : ""));
+/* The exam card on the Syllabus tab: the countdown, then the whole date sheet.
+   null with no live exam, or once the last paper is written. */
+function examCard() {
+  const iso = nowISO(), min = nowMin(), x = liveExam(iso), nx = nextPaper(iso, min, x);
+  if (!x || !nx) return null;
+  const on = iso >= x.from;
+  const card = el("div", "syl-mid" + (on ? " on" : ""));
   const top = el("div", "syl-mid-top");
   const m = el("div", "m");
-  m.appendChild(el("b", null, st.s === "on" ? "Mid-sems are on" : "Mid-sems"));
-  m.appendChild(el("span", null, "5–10 Oct · " + MID_HOURS + " · Units I and II"));
+  m.appendChild(el("b", null, on ? x.name + " are on" : x.name));
+  m.appendChild(el("span", null, [examRange(x), examHours(x), unitsText(x.units)].filter(Boolean).join(" · ")));
   if (!reading()) {
     let d = 0, n = 0;
-    MIDSEM.papers.forEach(p => { const x = midCover(p.k); d += x.d; n += x.n; });
+    x.papers.forEach(p => { const c = examCover(x, p.k); d += c.d; n += c.n; });
     const g = el("div", "gauge");
     const tr = el("div", "track"), fill = el("i");
-    fill.style.width = (d / n * 100).toFixed(1) + "%";
+    fill.style.width = (n ? d / n * 100 : 0).toFixed(1) + "%";
     tr.appendChild(fill); g.appendChild(tr);
     g.appendChild(el("span", null, d + " of " + n + " topics covered"));
     m.appendChild(g);
@@ -9115,26 +9232,26 @@ function midCard() {
   top.appendChild(m);
   top.appendChild(paperCount(nx));
   card.appendChild(top);
-  card.appendChild(paperList(iso, min, !reading()));
+  card.appendChild(paperList(x, iso, min, !reading()));
   return card;
 }
-function renderMidsem() {
+function renderExam() {
   const box = document.getElementById("sylMid");
   box.textContent = "";
-  const c = midCard();
+  const c = examCard();
   if (c) box.appendChild(c);
 }
-/* On Today the mid-sem is one line: a pill that names the next paper, and opens the date sheet */
-function midPill() {
+/* On Today the exam is one line: a pill that names the next paper, and opens the date sheet */
+function examPill() {
   const iso = nowISO(), min = nowMin(), nx = nextPaper(iso, min);
   if (!nx) return null;
-  const week = midState(iso, min).s === "on", s = SUB[nx.p.k].short;
+  const week = iso >= nx.x.from, s = SUB[nx.p.k].short;
   const pill = el("button", "mid-pill" + (nx.s === "now" || nx.s === "today" ? " on" : ""));
   pill.type = "button";
   pill.appendChild(el("i"));
   pill.appendChild(el("b", null, nx.s === "now" ? "Paper on now" : nx.s === "today" ? "Paper today"
-    : week ? "Next paper" : "Mid-sems"));
-  pill.appendChild(el("span", null, s + (week ? "" : " first") + " · " + paperWhen(nx)));
+    : week ? "Next paper" : nx.x.name));
+  pill.appendChild(el("span", null, s + (week ? "" : " first") + (nx.s === "today" && nx.left == null ? "" : " · " + paperWhen(nx))));
   pill.appendChild(el("span", "chev", "›"));
   pill.setAttribute("aria-label", pill.textContent.replace("›", "") + ", open the date sheet");
   pill.addEventListener("click", openDatesheet);
@@ -9163,9 +9280,9 @@ function enrolRow() {
   return row;
 }
 
-/* Today, on a mid-sem day: crafted exam hall pass with student identity,
+/* Today, on an exam day with a paper: crafted exam hall pass with student identity,
    enrolment number for the answer sheet, paper status, and quick AI revision */
-function examDetails(iso) {
+function examDetails(iso, x, p) {
   const f = document.createDocumentFragment();
   const me = enrolRow();
   if (me) f.appendChild(me);
@@ -9183,20 +9300,17 @@ function examDetails(iso) {
     row("Class no.", "#" + profile.sno + " · Batch " + profile.batch);
   }
   row("Course", "B.Tech IT · Semester 1");
-  const p = MIDSEM.papers.find(x => x.iso === iso);
-  if (p) {
-    row("Paper", SUB[p.k].short + " · " + SUB[p.k].code);
-    row("Time", MID_HOURS + " · be in by 9:45");
-    row("Covers", "Units I and II");
-  }
-  const nx = MIDSEM.papers.find(x => x.iso > iso);
+  row("Paper", SUB[p.k].short + " · " + SUB[p.k].code);
+  if (x.start != null) row("Time", examHours(x) + " · be in by " + clock(Math.max(0, x.start - 15)).replace(/^0/, ""));
+  row("Covers", unitsText(x.units));
+  const nx = x.papers.find(q => q.iso > iso);
   row("Next paper", nx ? SUB[nx.k].short + " · " + paperDay(nx.iso) : "None, this is the last");
   card.appendChild(rows);
 
   const back = nextRunningDay(iso);
   const note = el("div", "d-note");
-  note.textContent = "No classes in mid-sem week, so there's no attendance to mark."
-    + (back ? " Classes pick up again on " + paperDay(back.iso) + "." : "");
+  note.textContent = "No classes during " + x.name + ", so there's no attendance to mark."
+    + (back && back.iso <= semEnd ? " Classes pick up again on " + paperDay(back.iso) + "." : "");
   card.appendChild(note);
 
   const act = el("div", "d-act");
@@ -9205,7 +9319,7 @@ function examDetails(iso) {
   ds.addEventListener("click", openDatesheet);
   act.appendChild(ds);
 
-  const study = p && paperState(p, iso, nowMin()).s !== "done" ? p : nx;
+  const study = paperState(p, iso, nowMin(), x).s !== "done" ? p : nx;
   if (study) {
     const ai = el("button", "btn pri", "Study " + SUB[study.k].short);
     ai.type = "button";
@@ -9220,16 +9334,19 @@ function examDetails(iso) {
 /* The date sheet as a sheet: open from Today's pill. Same for everyone; the one
    personal line is your own enrolment number, for the answer sheet. */
 function openDatesheet() {
-  const iso = nowISO(), min = nowMin(), nx = nextPaper(iso, min);
+  const iso = nowISO(), min = nowMin(), x = liveExam(iso);
+  if (!x) return;
+  const nx = nextPaper(iso, min, x), hours = examHours(x);
   const box = document.getElementById("dlgIn");
   box.textContent = ""; box.dataset.line = "";
   box.appendChild(el("div", "grab"));
   const top = el("div", "d-top");
-  top.appendChild(el("span", "badge", "Mid-sems"));
-  top.appendChild(el("span", "plate-when", "5–10 Oct · " + MID_HOURS));
+  top.appendChild(el("span", "badge", x.name));
+  top.appendChild(el("span", "plate-when", hours ? examRange(x) + " · " + hours : examRange(x)));
   box.appendChild(top);
   box.appendChild(el("div", "d-name", "Date sheet"));
-  box.appendChild(el("div", "d-full", "B.Tech first semester, IT. Every paper is " + MID_HOURS + " and covers Units I and II. Tap one for its syllabus."));
+  box.appendChild(el("div", "d-full", "B.Tech first semester, IT. " + (hours ? "Every paper is " + hours + " and covers " : "Every paper covers ")
+    + unitsText(x.units) + ". Tap one for its syllabus."));
 
   if (nx) {
     const s = SUB[nx.p.k];
@@ -9238,7 +9355,7 @@ function openDatesheet() {
     const ht = el("div", "syl-mid-top");
     const m = el("div", "m");
     m.appendChild(el("b", null, s.short));
-    m.appendChild(el("span", null, paperDay(nx.p.iso) + " · " + MID_HOURS));
+    m.appendChild(el("span", null, paperDay(nx.p.iso) + (hours ? " · " + hours : "")));
     const ask = el("button", "link", "Study it with AI");
     ask.type = "button";
     ask.addEventListener("click", () => openAskAI(nx.p.k));
@@ -9250,8 +9367,8 @@ function openDatesheet() {
   }
   const me = enrolRow();
   if (me && profile.enrolment) box.appendChild(me);
-  box.appendChild(paperList(iso, min, true));
-  box.appendChild(el("div", "d-note", "Be in the hall at least 15 minutes before 10:00. Unfair means are not allowed."));
+  box.appendChild(paperList(x, iso, min, true));
+  box.appendChild(el("div", "d-note", (hours ? "Be in the hall at least 15 minutes before " + clock(x.start) + ". " : "") + "Unfair means are not allowed."));
 
   const syl = el("button", "btn", "Syllabus");
   syl.type = "button";
@@ -9406,7 +9523,7 @@ function renderSyllabus() {
     return;
   }
 
-  renderMidsem();
+  renderExam();
   if (!reading()) renderSylNext();
   const rows = el("div", "board syl-board");
   Object.keys(SYL).forEach(k => {
@@ -9481,8 +9598,8 @@ function openSyllabus(k, focusU, focusI) {
   const foot = el("div", "d-rows");
   const row = (a, b) => { const r = el("div", "d-row"); r.appendChild(el("span", null, a)); r.appendChild(el("span", null, b)); foot.appendChild(r); };
   row("Paper", syl.scheme === "std" ? "60 end-term · 40 internal" : syl.scheme === "nues" ? "No end-term · 100 internal" : "Not in our copy");
-  const mp = paperOf(k);
-  if (mp && midState(nowISO(), nowMin()).s !== "over") row("Mid-sem", paperDay(mp.iso) + " · " + MID_HOURS + " · Units I–II");
+  const ex = examOpen(), mp = ex && paperOf(ex, k);
+  if (mp) row(ex.name, [paperDay(mp.iso), examHours(ex), unitsText(ex.units)].filter(Boolean).join(" · "));
 
   if (reading()) {
     const doc = el("div", "syl-read");
@@ -9491,7 +9608,8 @@ function openSyllabus(k, focusU, focusI) {
       head.id = "syl-u" + u;
       head.appendChild(el("h3", null, "Unit " + ROMAN[u]));
       if (syl.scheme === "std") head.appendChild(el("span", "syl-marks", "12 marks"));
-      if (isMid(u, k) && midState(nowISO(), nowMin()).s !== "over") head.appendChild(el("span", "syl-midtag", "Mid-sem"));
+      const tag = unitTag(u, k);
+      if (tag) head.appendChild(el("span", "syl-midtag", tag));
       doc.appendChild(head);
       const ul = el("ul");
       topics.forEach((t, i) => {
@@ -9534,7 +9652,7 @@ function openSyllabus(k, focusU, focusI) {
     const ring = el("i", "syl-ring");
     b.appendChild(ring);
     b.appendChild(el("b", null, ROMAN[u]));
-    if (isMid(u, k) && midState(nowISO(), nowMin()).s !== "over") b.classList.add("mid");
+    if (unitTag(u, k)) b.classList.add("mid");
     const c = el("span");
     b.appendChild(c);
     b.addEventListener("click", () => { cur = u; paint(true); });
@@ -9573,7 +9691,8 @@ function openSyllabus(k, focusU, focusI) {
     const head = el("div", "syl-uhead");
     head.appendChild(el("h3", null, "Unit " + ROMAN[cur]));
     if (syl.scheme === "std") head.appendChild(el("span", "syl-marks", "12 marks"));
-    if (isMid(cur, k) && midState(nowISO(), nowMin()).s !== "over") head.appendChild(el("span", "syl-midtag", "Mid-sem"));
+    const tag = unitTag(cur, k);
+    if (tag) head.appendChild(el("span", "syl-midtag", tag));
     const cr = isCR();
     const all = el("button", "link syl-all");
     all.type = "button";
@@ -9673,18 +9792,20 @@ function lectureLink(k, topic) {
   a.appendChild(aiLogo(WEB_APPS[1]));
   return a;
 }
-function webQuery(k, scope) {
-  const syl = SYL[k], units = scope === "all" ? [0, 1, 2, 3] : scope === "mid" ? MIDSEM.units : [scope];
+/* the units a scope means: "exam" is the live exam's, and with none live it is the whole subject */
+const scopeUnits = (scope, x) => scope === "exam" && x ? x.units : scope === "all" || scope === "exam" ? [0, 1, 2, 3] : [scope];
+function webQuery(k, scope, x = scope === "exam" ? liveExam() : null) {
+  const syl = SYL[k], units = scopeUnits(scope, x);
   /* a search engine wants a few words, not a syllabus: the subject and its first topics */
   const topics = units.flatMap(u => syl.units[u]).slice(0, 3).map(x => x.replace(/\s*\(.*?\)/g, ""));
   return SUB[k].name + " " + topics.join(", ") + " B.Tech";
 }
-function aiPrompt(k, scope, goal, web) {
+function aiPrompt(k, scope, goal, web, x = scope === "exam" ? liveExam() : null) {
   const s = SUB[k], syl = SYL[k];
-  const units = scope === "all" ? [0, 1, 2, 3] : scope === "mid" ? MIDSEM.units : [scope];
-  const mp = paperOf(k);
+  const units = scopeUnits(scope, x);
+  const mp = scope === "exam" && x ? paperOf(x, k) : null;   /* one unit, or the lot, is not "my exam" */
   const lines = ["I'm a first-year B.Tech student at a GGSIPU-affiliated college in Delhi, studying " + s.name + " (" + s.code + ").",
-                 "", scope === "mid" ? "My mid-semester exam" + (mp ? " is on " + fromISO(mp.iso).toLocaleDateString("en-IN", { weekday:"long", day:"numeric", month:"long" }) + ", " + MID_HOURS + " (90 minutes). It" : "") + " covers:"
+                 "", mp ? "My exam (" + x.name + ") is on " + fromISO(mp.iso).toLocaleDateString("en-IN", { weekday:"long", day:"numeric", month:"long" }) + (examHours(x) ? ", " + examHours(x) : "") + ". It covers:"
                    : units.length > 1 ? "The full syllabus:" : "This is the unit I'm studying:"];
   units.forEach(u => {
     lines.push("", "Unit " + ROMAN[u] + ":");
@@ -9714,10 +9835,10 @@ const aiLogo = a => {
 
 function openAskAI(k, unit) {
   const s = SUB[k];
-  /* a subject with no mid-sem paper (EVS) is never offered as one */
-  const hasMid = !!paperOf(k);
-  let scope = unit == null ? (hasMid ? "mid" : "all") : unit, goal = "notes", web = false;
-  const Q = () => aiPrompt(k, scope, goal, web);
+  /* with no live exam there is no exam scope, and a subject with no paper (EVS) is never offered one */
+  const ex = examOpen(), hasExam = !!ex && !!paperOf(ex, k);
+  let scope = unit == null ? (hasExam ? "exam" : "all") : unit, goal = "notes", web = false;
+  const Q = () => aiPrompt(k, scope, goal, web, ex);
   const box = document.getElementById("dlgIn");
   box.textContent = ""; box.dataset.line = s.line;
   box.appendChild(el("div", "grab"));
@@ -9741,7 +9862,7 @@ function openAskAI(k, unit) {
     return { wrap, g, get };
   };
   const unitOpt = typeof scope === "number" ? [[scope, "Unit " + ROMAN[scope]]] : [];
-  const pickScope = seg("Study", unitOpt.concat(hasMid ? [["mid", "Mid-sem"]] : [], [["all", "Whole subject"]]), () => scope, v => { scope = v === "mid" || v === "all" ? v : +v; });
+  const pickScope = seg("Study", unitOpt.concat(hasExam ? [["exam", ex.name]] : [], [["all", "Whole subject"]]), () => scope, v => { scope = v === "exam" || v === "all" ? v : +v; });
   const pickGoal = seg("I want", [["explain", "Explain"], ["notes", "Exam notes"], ["practice", "Practice Qs"], ["pdf", "Full PDF"]], () => goal, v => { goal = v; });
   box.appendChild(pickScope.wrap); box.appendChild(pickGoal.wrap);
   const webRow = el("label", "ai-web");
@@ -9806,7 +9927,7 @@ function openAskAI(k, unit) {
   function paint() {
     [pickScope, pickGoal].forEach(p => p.g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(p.get())))));
     AI_APPS.forEach((a, i) => { apps.children[i].href = a.url(Q()); });
-    wa.children[0].href = WEB_APPS[0].url(webQuery(k, scope));
+    wa.children[0].href = WEB_APPS[0].url(webQuery(k, scope, ex));
     pre.textContent = Q();
     /* a PDF is a file: say which apps can hand one back */
     apps.querySelectorAll("small").forEach((s, i) => {
@@ -10767,6 +10888,7 @@ function refreshSection(force) {
   if (!force && Date.now() - lastRefresh < 60000) return;
   lastRefresh = Date.now();
   loadCR().catch(() => {});
+  loadExams().catch(() => {});
   loadNotices().catch(() => {});
   loadCovered().catch(() => {});
   /* The whole term, not just this week: tally() applies every verdict to every mark,
@@ -10915,7 +11037,7 @@ if (profile && obDone()) syncAlerts();
 setInterval(() => {
   renderToday(); renderNetwork();
   if (!document.getElementById("syllabus").hidden && !document.getElementById("sylSearch").value.trim()) {
-    renderMidsem();                              /* the countdown, and a written paper fading out */
+    renderExam();                              /* the countdown, and a written paper fading out */
     if (!reading()) renderSylNext();
   }
   if (NATIVE) dropStaleCards(Capacitor.Plugins.LocalNotifications || {}).catch(() => {});
@@ -11080,17 +11202,19 @@ async function mcpLoadKeys(epoch) {
   mcpOwner = auth.id;
   const list = mcpNode("mcpKeys"); list.textContent = "";
   if (!keys.length) {
-    list.appendChild(el("li", "mcp-empty", "No active keys. Create one below for a desktop client."));
+    const none = el("li", "empty"); none.appendChild(el("b", null, "No keys yet"));
+    none.appendChild(document.createTextNode("Make one below for Cursor or Claude Desktop."));
+    list.appendChild(none);
     return;
   }
   const date = value => new Date(value).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   keys.forEach(key => {
-    const row = el("li", "mcp-key-row"), info = el("div", "mcp-key-info");
-    info.appendChild(el("strong", null, key.name));
-    info.appendChild(el("code", null, key.key_prefix));
+    const row = el("li", "d-row"), info = el("span", "mcp-k");
+    info.appendChild(document.createTextNode(key.name));
+    info.appendChild(el("small", null, key.key_prefix));
     info.appendChild(el("small", null, "Created " + date(key.created_at) + " · " + (key.last_used_at ? "Used " + date(key.last_used_at) : "Not used yet")));
     row.appendChild(info);
-    const revoke = el("button", "btn", "Revoke"); revoke.type = "button";
+    const revoke = el("button", "link", "Revoke"); revoke.type = "button";
     revoke.setAttribute("aria-label", "Revoke " + key.name);
     revoke.addEventListener("click", async () => {
       revoke.disabled = true; revoke.textContent = "Revoking…";
@@ -11138,7 +11262,7 @@ mcpNode("mcpGenerate").addEventListener("click", async () => {
   const button = mcpNode("mcpGenerate"), epoch = mcpEpoch;
   const name = mcpNode("mcpKeyName").value.trim();
   if (!name || name.length > 60) { mcpMessage("Give your key a name from 1 to 60 characters.", true); mcpNode("mcpKeyName").focus(); return; }
-  button.disabled = true; button.textContent = "Generating…"; mcpMessage("");
+  button.disabled = true; button.textContent = "Creating…"; mcpMessage("");
   try {
     const auth = await mcpIdentity();
     if (mcpOwner && auth.id !== mcpOwner) throw new Error("Your account changed. Reopen Connect AI and try again.");
@@ -11155,11 +11279,11 @@ mcpNode("mcpGenerate").addEventListener("click", async () => {
     mcpNode("mcpKeyUrl").value = mcpServer + "?key=" + key;
     mcpNode("mcpConfig").value = mcpConfig(mcpPreset === "cursor" ? "cursor" : "desktop");
     mcpNode("mcpNewKey").hidden = false;
-    mcpMessage("Key created. Copy it now; only its hash was stored.");
+    mcpMessage("Key created. Copy it now.");
     await mcpLoadKeys(epoch);
     if (epoch === mcpEpoch) { mcpNode("mcpNewKey").scrollIntoView({ block:"start" }); mcpNode("mcpKeyUrl").focus({ preventScroll:true }); }
   } catch (error) { if (epoch === mcpEpoch) mcpMessage(error.message, true); }
-  finally { if (epoch === mcpEpoch) { button.disabled = false; button.textContent = "Generate New AI Key"; } }
+  finally { if (epoch === mcpEpoch) { button.disabled = false; button.textContent = "Create key"; } }
 });
 mcpNode("mcpCopyRaw").addEventListener("click", () => mcpCopy(mcpRawKey, mcpNode("mcpRaw")));
 mcpNode("mcpCopyUrl").addEventListener("click", () => mcpCopy(mcpNode("mcpKeyUrl").value, mcpNode("mcpKeyUrl")));
