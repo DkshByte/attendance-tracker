@@ -20,6 +20,7 @@ When setting up a new Supabase project, execute these scripts in **Supabase SQL 
 | **13** | [`13-syllabus-progress.sql`](./13-syllabus-progress.sql) | Syllabus topics ticked, synced across devices | `public.syllabus_progress`, own rows only |
 | **14** | [`14-syllabus-covered.sql`](./14-syllabus-covered.sql) | What the class has covered, marked by the CR | `public.syllabus_covered`, CR writes, everyone reads |
 | **15** | [`15-enrolment.sql`](./15-enrolment.sql) | Each student's enrolment number, then the private data script (kept off GitHub) | `students.enrolment`, readable on your own row only |
+| **16** | [`16-exams.sql`](./16-exams.sql) | Exams that show and expire by date, posted from the dashboard | `public.exams`, `public.exams_now` view, read-only to the app |
 | **Reset** | [`production-reset.sql`](./production-reset.sql) | Clean production launch reset | Truncates marks and resets roster claims |
 
 ---

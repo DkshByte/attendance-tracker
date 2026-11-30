@@ -394,6 +394,24 @@ check("the reel video can autoplay", re.search(r'<video[^>]*id="reelVideo"[^>]*>
       and all(a in re.search(r'<video[^>]*id="reelVideo"[^>]*>', html).group(0) for a in ("muted", "playsinline")),
       "without muted + playsinline, phones refuse to start it")
 
+# 24. Exams are server rows, shown and expired by date. Only the dashboard may write one (a
+#     student who could would close any day for the whole section), and the view must obey
+#     the table's RLS. The 5-10 Oct closure stays in the app: dropping it would turn those
+#     days back into classes and move everyone's past attendance.
+ex = sqls.get("16-exams.sql", "")
+check("exams: row-level security on", "alter table public.exams enable row level security" in ex,
+      "without RLS the table is open to anyone with the publishable key")
+check("exams: nobody but the dashboard writes",
+      not re.search(r"create policy[^;]*on public\.exams\s+for\s+(insert|update|delete|all)", ex, re.I)
+      and not re.search(r"grant[^;]*\b(insert|update|delete|all)\b[^;]*on public\.exams(_now)?\b[^;]*to[^;]*\b(anon|authenticated)\b", ex, re.I),
+      "a write policy or grant on exams lets a student move the section's exam days")
+check("exams: the view runs as the caller", re.search(r"view public\.exams_now\s+with \(security_invoker = true\)", ex) is not None,
+      "a view without security_invoker runs as its owner and ignores the table's RLS")
+check("the app has no hard-coded MIDSEM", "MIDSEM" not in html, "the date sheet lives in the exams table now")
+check("the 5-10 Oct closure stays as EXAM_DAYS_FALLBACK",
+      re.search(r'EXAM_DAYS_FALLBACK\s*=\s*\[\[\s*"2026-10-05"\s*,\s*"2026-10-10"\s*\]\]', html) is not None,
+      "removing it reopens those days as classes and shifts past attendance")
+
 print()
 if fail:
     print(f"{len(fail)} check(s) failed.")
