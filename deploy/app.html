@@ -1,5 +1,5 @@
 <!doctype html>
-<!--secf-app--><!--build:1.1.4+dcf4eb5-->
+<!--secf-app--><!--build:1.1.4+2d86be1-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1040,6 +1040,39 @@ textarea {
   font-size:11px; line-height:1.5; padding:11px; border:1px solid var(--rule); border-radius:9px;
   background:var(--plate-2); color:var(--ink-2); resize:vertical;
 }
+
+
+/* Connect AI follows the existing sheet, button, and hairline list system. */
+#mcpDialog { max-width:560px; }
+#mcpDialog h2 { font-size:29px; line-height:1.1; font-weight:700; text-transform:none; letter-spacing:-.005em; color:var(--ink); }
+#mcpDialog h3 { font-size:18px; }
+.mcp-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+#mcpDialog button, #mcpDialog a { min-height:44px; }
+.mcp-head .btn { flex:none; padding:9px 13px; }
+.mcp-section { padding-top:16px; margin-top:16px; border-top:1px solid var(--rule-soft); }
+.mcp-help { color:var(--ink-2); font-size:14px; margin:6px 0 12px; }
+.mcp-field { display:flex; gap:8px; margin-top:8px; }
+#mcpDialog input { width:100%; min-width:0; min-height:44px; background:var(--plate-2); border:1px solid var(--rule); border-radius:9px; padding:10px; font-size:16px; }
+.mcp-field .btn { flex:none; }
+.mcp-label { display:block; margin:12px 0 5px; color:var(--ink-2); font-weight:600; }
+.mcp-presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:12px 0; }
+.mcp-presets button { display:flex; align-items:center; justify-content:center; gap:8px; background:none; border:1px solid var(--rule); border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+.mcp-presets [aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+#mcpGenerate { width:100%; margin-top:12px; }
+.mcp-keys { list-style:none; margin:10px 0 0; padding:0; }
+.mcp-key-row { display:flex; align-items:center; gap:10px; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--rule-soft); }
+.mcp-key-info { min-width:0; }
+.mcp-key-info strong,.mcp-key-info code,.mcp-key-info small { display:block; overflow-wrap:anywhere; }
+.mcp-key-info code { margin-top:3px; color:var(--ink-2); font-size:12px; }
+.mcp-key-info small { margin-top:4px; color:var(--ink-3); font-size:12px; }
+.mcp-key-row .btn { flex:none; color:var(--bad); }
+.mcp-empty { color:var(--ink-3); padding:10px 0; }
+#mcpFeedback { margin:14px 0 0; font-size:14px; }
+#mcpConfig { margin-top:8px; font-size:12px; font-variant-numeric:tabular-nums; }
+.mcp-config-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.mcp-preview { display:inline-flex; align-items:center; color:var(--ink-2); text-underline-offset:4px; margin-top:16px; }
+.mcp-recovery { color:var(--warn); font-size:13px; margin-top:5px; }
+#mcpDialog input,#mcpDialog code { font-variant-numeric:tabular-nums; }
 
 /* ============ desktop rail nav ============ */
 @media (min-width:980px) {
@@ -2523,6 +2556,10 @@ input[type="date"] { padding:12px 14px; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7.4 2.9v5.4c0 4.6-3.1 8.1-7.4 9.3-4.3-1.2-7.4-4.7-7.4-9.3V6.1z"/><path d="M8.8 12.1l2.2 2.2 4.2-4.4"/></svg>
           CR controls
         </button>
+        <button type="button" id="dropMcp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9M12 6v12"/></svg>
+          Connect AI (MCP)
+        </button>
         <button type="button" id="dropProfile">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.2 20.4c.8-3.8 3.6-5.8 7.8-5.8s7 2 7.8 5.8"/></svg>
           Your profile
@@ -3059,6 +3096,36 @@ input[type="date"] { padding:12px 14px; }
 </div>
 
 <dialog id="dlg"><div class="d-in" id="dlgIn"></div></dialog>
+
+<dialog id="mcpDialog" class="sheet" aria-labelledby="mcpTitle">
+ <div class="d-in">
+  <div class="mcp-head"><h2 id="mcpTitle">Connect AI (MCP)</h2><button type="button" class="btn" id="mcpClose">Close</button></div>
+  <p class="mcp-help">Your timetable and 75% maths, in the AI client you already use.</p>
+  <section class="mcp-section" aria-labelledby="mcpServerTitle"><h3 id="mcpServerTitle">Remote MCP Server URL</h3>
+   <p class="mcp-help">Add this URL in ChatGPT or Claude Web. Sign in through the Bunkr gate when prompted.</p>
+   <div class="mcp-field"><input id="mcpServerUrl" aria-label="Remote MCP server URL" readonly><button type="button" class="btn" id="mcpCopyServer">Copy</button></div>
+  </section>
+  <section class="mcp-section" aria-labelledby="mcpKeysTitle"><h3 id="mcpKeysTitle">Personal AI Keys</h3><ul class="mcp-keys" id="mcpKeys" aria-label="Active MCP keys"></ul>
+   <div class="mcp-presets" id="mcpPresets" role="group" aria-label="AI client preset">
+    <button type="button" data-client="cursor" aria-pressed="true"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#cursor"/></svg>Cursor</button><button type="button" data-client="claude_desktop" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#claude"/></svg>Claude Desktop</button>
+    <button type="button" data-client="chatgpt" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="/icons/connector-logos.svg#chatgpt"/></svg>ChatGPT</button><button type="button" data-client="custom" aria-pressed="false">Custom</button>
+   </div>
+   <label class="mcp-label" for="mcpKeyName">Key name</label><input id="mcpKeyName" maxlength="60" value="Cursor Key" autocomplete="off">
+   <button type="button" class="btn pri" id="mcpGenerate">Generate New AI Key</button>
+  </section>
+  <section class="mcp-section" id="mcpNewKey" hidden aria-labelledby="mcpNewTitle"><h3 id="mcpNewTitle">Copy your key now.</h3>
+   <p class="mcp-help">This is the only time the full key is shown. Keep it private. Revoke it above if you stop using the connection.</p>
+   <label class="mcp-label" for="mcpKeyUrl">One-Click Key URL</label><div class="mcp-field"><input id="mcpKeyUrl" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyUrl">Copy URL</button></div>
+   <label class="mcp-label" for="mcpRaw">Raw Bearer Key</label><div class="mcp-field"><input id="mcpRaw" readonly spellcheck="false"><button type="button" class="btn" id="mcpCopyRaw">Copy key</button></div>
+   <label class="mcp-label" for="mcpConfig">Client JSON Config</label><textarea id="mcpConfig" readonly spellcheck="false"></textarea>
+   <div class="mcp-config-actions"><button type="button" class="btn" id="mcpCopyCursor">Copy Cursor JSON</button><button type="button" class="btn" id="mcpCopyDesktop">Copy Claude Desktop JSON</button></div>
+   <p class="mcp-help">The Claude Desktop config uses the mcp-remote bridge and requires Node.js on your computer.</p>
+  </section>
+  <p id="mcpFeedback" role="status" aria-live="polite"></p>
+  <a class="mcp-preview" href="/oauth.html" target="_blank" rel="noopener">Preview OAuth Screen</a>
+ </div>
+</dialog>
+
 
 <!--reel:start-->
 <style id="reelCss">
@@ -5700,6 +5767,13 @@ function renderBoard() {
     m.appendChild(el("div", "st " + state,
       state === "ok" ? "On track" : state === "warn" ? "At the limit" : "Below " + targetPct + "%"));
     m.appendChild(el("div", "adv", advice(b)));
+    if (window.BunkMath && h && p / h < targetPct / 100) {
+      const recovery = window.BunkMath.calculateSubjectBunkBudget({ attended:p, heldSoFar:h, stillToCome:b.r, targetPercentage:targetPct });
+      const count = recovery.classes_needed_in_a_row_for_75_today;
+      m.appendChild(el("div", "mcp-recovery", "Attend " + count + " in a row to reach " + targetPct + "% now" +
+        (recovery.is_recoverable_within_semester ? "" : " · more than the classes left this term")));
+    }
+
     const track = el("div", "track");
     const fill = el("i"); fill.style.width = Math.min(100, pct) + "%";
     track.appendChild(fill);
@@ -10967,6 +11041,134 @@ try {
   splash.addEventListener("click", () => { clearTimeout(timer); dismiss(); });
   splash.addEventListener("touchstart", () => { clearTimeout(timer); dismiss(); }, { passive: true });
 })();
+/* Connect AI is opt-in and online-only; the timetable and local attendance remain independent. */
+const mcpDialog = document.getElementById("mcpDialog");
+const mcpNode = id => document.getElementById(id);
+let mcpEpoch = 0, mcpRawKey = "", mcpOwner = null, mcpPreset = "cursor";
+const mcpBase = /^https?:/.test(CLOUD.url || location.origin) ? (CLOUD.url || location.origin) : "https://www.bunkr.website";
+const mcpServer = mcpBase + "/api/mcp";
+function mcpMessage(message, bad = false) {
+  mcpNode("mcpFeedback").textContent = message;
+  mcpNode("mcpFeedback").classList.toggle("bad", bad);
+}
+function mcpClearSecret() {
+  mcpRawKey = "";
+  ["mcpRaw", "mcpKeyUrl", "mcpConfig"].forEach(id => { mcpNode(id).value = ""; });
+  mcpNode("mcpNewKey").hidden = true;
+}
+function mcpConfig(kind) {
+  return JSON.stringify({ mcpServers: { bunkr: kind === "cursor"
+    ? { url: mcpServer, headers: { Authorization: "Bearer " + mcpRawKey } }
+    : { command: "npx", args: ["-y", "mcp-remote", mcpServer, "--header", "Authorization:${BUNKR_AUTH_HEADER}"], env: { BUNKR_AUTH_HEADER: "Bearer " + mcpRawKey } }
+  } }, null, 2);
+}
+async function mcpCopy(value, field) {
+  try { await navigator.clipboard.writeText(value); mcpMessage("Copied. Keep keys and key URLs private."); }
+  catch { if (field) { field.focus(); field.select(); } mcpMessage("Copy was blocked. Select and copy the value from its field.", true); }
+}
+async function mcpIdentity() {
+  const t = await token();
+  if (!t || !profile) throw new Error("Sign in to your Bunkr account first.");
+  const user = await call("/auth/v1/user", {}, t);
+  if (!user.id) throw new Error("Your account could not be verified. Sign in again.");
+  return { id: user.id, token: t };
+}
+async function mcpLoadKeys(epoch) {
+  const auth = await mcpIdentity();
+  const keys = await call("/rest/v1/mcp_api_keys?select=id,name,client_id,key_prefix,created_at,last_used_at&revoked_at=is.null&user_id=eq." + encodeURIComponent(auth.id) + "&order=created_at.desc", {}, auth.token);
+  if (epoch !== mcpEpoch || !mcpDialog.open) return;
+  mcpOwner = auth.id;
+  const list = mcpNode("mcpKeys"); list.textContent = "";
+  if (!keys.length) {
+    list.appendChild(el("li", "mcp-empty", "No active keys. Create one below for a desktop client."));
+    return;
+  }
+  const date = value => new Date(value).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  keys.forEach(key => {
+    const row = el("li", "mcp-key-row"), info = el("div", "mcp-key-info");
+    info.appendChild(el("strong", null, key.name));
+    info.appendChild(el("code", null, key.key_prefix));
+    info.appendChild(el("small", null, "Created " + date(key.created_at) + " · " + (key.last_used_at ? "Used " + date(key.last_used_at) : "Not used yet")));
+    row.appendChild(info);
+    const revoke = el("button", "btn", "Revoke"); revoke.type = "button";
+    revoke.setAttribute("aria-label", "Revoke " + key.name);
+    revoke.addEventListener("click", async () => {
+      revoke.disabled = true; revoke.textContent = "Revoking…";
+      try {
+        const fresh = await mcpIdentity();
+        if (fresh.id !== auth.id) throw new Error("Your account changed. Reopen Connect AI and try again.");
+        const changed = await call("/rest/v1/mcp_api_keys?id=eq." + encodeURIComponent(key.id) + "&user_id=eq." + encodeURIComponent(auth.id), {
+          method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ revoked_at: new Date().toISOString() })
+        }, fresh.token);
+        if (!Array.isArray(changed) || changed.length !== 1) throw new Error("The key was not revoked. Reload and try again.");
+        if (epoch !== mcpEpoch) return;
+        mcpMessage("Key revoked. That client no longer has access.");
+        await mcpLoadKeys(epoch);
+      } catch (error) { if (epoch === mcpEpoch) mcpMessage(error.message, true); }
+      finally { revoke.disabled = false; revoke.textContent = "Revoke"; }
+    });
+    row.appendChild(revoke); list.appendChild(row);
+  });
+}
+async function openMcp() {
+  if (!profile) return gateShow("login");
+  setDrop(false);
+  const epoch = ++mcpEpoch;
+  mcpClearSecret(); mcpMessage("Loading your keys…");
+  mcpOwner = null; mcpNode("mcpKeys").textContent = "";
+  mcpNode("mcpServerUrl").value = mcpServer;
+  mcpNode("mcpGenerate").disabled = true;
+  mcpDialog.showModal();
+  try { await mcpLoadKeys(epoch); if (epoch === mcpEpoch) mcpMessage(""); }
+  catch (error) { if (epoch === mcpEpoch) mcpMessage("Could not load AI keys. Check your connection or try again later.", true); }
+  finally { if (epoch === mcpEpoch) mcpNode("mcpGenerate").disabled = false; }
+}
+mcpNode("dropMcp").addEventListener("click", openMcp);
+mcpNode("mcpClose").addEventListener("click", () => { mcpClearSecret(); mcpDialog.close(); });
+mcpDialog.addEventListener("cancel", mcpClearSecret);
+mcpDialog.addEventListener("close", () => { ++mcpEpoch; mcpClearSecret(); mcpOwner = null; });
+mcpDialog.addEventListener("click", event => { if (event.target === mcpDialog) { mcpClearSecret(); mcpDialog.close(); } });
+mcpNode("mcpCopyServer").addEventListener("click", () => mcpCopy(mcpServer, mcpNode("mcpServerUrl")));
+mcpNode("mcpPresets").querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+  mcpPreset = button.dataset.client;
+  mcpNode("mcpPresets").querySelectorAll("button").forEach(node => node.setAttribute("aria-pressed", String(node === button)));
+  mcpNode("mcpKeyName").value = mcpPreset === "custom" ? "Personal AI Key" : button.textContent + " Key";
+}));
+mcpNode("mcpGenerate").addEventListener("click", async () => {
+  const button = mcpNode("mcpGenerate"), epoch = mcpEpoch;
+  const name = mcpNode("mcpKeyName").value.trim();
+  if (!name || name.length > 60) { mcpMessage("Give your key a name from 1 to 60 characters.", true); mcpNode("mcpKeyName").focus(); return; }
+  button.disabled = true; button.textContent = "Generating…"; mcpMessage("");
+  try {
+    const auth = await mcpIdentity();
+    if (mcpOwner && auth.id !== mcpOwner) throw new Error("Your account changed. Reopen Connect AI and try again.");
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    const key = "bunkr_" + Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+    const key_hash = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, "0")).join("");
+    const rows = await call("/rest/v1/mcp_api_keys?select=id", { method: "POST", headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ user_id: auth.id, name, client_id: mcpPreset === "custom" ? null : mcpPreset, key_prefix: key.slice(0, 14) + "…", key_hash }) }, auth.token);
+    if (!Array.isArray(rows) || rows.length !== 1) throw new Error("The key was not confirmed. Reload your key list before trying again.");
+    if (epoch !== mcpEpoch || !mcpDialog.open) return;
+    mcpRawKey = key;
+    mcpNode("mcpRaw").value = key;
+    mcpNode("mcpKeyUrl").value = mcpServer + "?key=" + key;
+    mcpNode("mcpConfig").value = mcpConfig(mcpPreset === "cursor" ? "cursor" : "desktop");
+    mcpNode("mcpNewKey").hidden = false;
+    mcpMessage("Key created. Copy it now; only its hash was stored.");
+    await mcpLoadKeys(epoch);
+    if (epoch === mcpEpoch) { mcpNode("mcpNewKey").scrollIntoView({ block:"start" }); mcpNode("mcpKeyUrl").focus({ preventScroll:true }); }
+  } catch (error) { if (epoch === mcpEpoch) mcpMessage(error.message, true); }
+  finally { if (epoch === mcpEpoch) { button.disabled = false; button.textContent = "Generate New AI Key"; } }
+});
+mcpNode("mcpCopyRaw").addEventListener("click", () => mcpCopy(mcpRawKey, mcpNode("mcpRaw")));
+mcpNode("mcpCopyUrl").addEventListener("click", () => mcpCopy(mcpNode("mcpKeyUrl").value, mcpNode("mcpKeyUrl")));
+[["mcpCopyCursor", "cursor"], ["mcpCopyDesktop", "desktop"]].forEach(([id, kind]) => mcpNode(id).addEventListener("click", () => {
+  mcpNode("mcpConfig").value = mcpConfig(kind);
+  mcpCopy(mcpNode("mcpConfig").value, mcpNode("mcpConfig"));
+}));
+import("/api/mcp?asset=bunk-math").then(math => { window.BunkMath = math; renderBoard(); }).catch(() => {});
+
 </script>
 </body>
 </html>

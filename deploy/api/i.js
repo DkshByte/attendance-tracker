@@ -8,7 +8,7 @@
 
    CommonJS and (req, res) on purpose: ESM cannot load @vercel/og (see og.js), and a
    web-standard Response returned from a CJS function is ignored and hangs. */
-const { cleanName } = require("./_name.js");
+import { cleanName } from "./_name.js";
 
 const SITE = "https://www.bunkr.website";
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -50,7 +50,7 @@ function page(name) {
 </html>`;
 }
 
-module.exports = function handler(req, res) {
+export default function handler(req, res) {
   const name = cleanName(new URL(req.url, SITE).searchParams.get("n"));
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   /* one name per link and never a listing, but keep them out of search anyway */
@@ -58,4 +58,4 @@ module.exports = function handler(req, res) {
   res.setHeader("Cache-Control", "public, max-age=3600");
   res.end(page(name));
 };
-module.exports.page = page;
+export { page };

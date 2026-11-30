@@ -2,6 +2,34 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/oauth",
+      "destination": "/oauth.html"
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": "/api/mcp.js?oauth=discovery"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/:path*",
+      "destination": "/api/mcp.js?oauth=resource"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource",
+      "destination": "/api/mcp.js?oauth=resource"
+    },
+    {
+      "source": "/api/oauth/:action",
+      "destination": "/api/mcp.js?oauth=:action"
+    },
+    {
+      "source": "/api/lib/bunk-math.js",
+      "destination": "/api/mcp.js?asset=bunk-math"
+    },
+    {
+      "source": "/api/mcp",
+      "destination": "/api/mcp.js"
+    },
+    {
       "source": "/i/:name",
       "destination": "/api/i?n=:name"
     },
@@ -77,6 +105,43 @@
           "value": "video/mp4"
         }
       ]
+    },
+    {
+      "source": "/api/mcp(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/oauth(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/mcp.js": {
+      "maxDuration": 60,
+      "includeFiles": "api/lib/bunk-math.js"
+    }
+  }
 }

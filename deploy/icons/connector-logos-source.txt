@@ -1,0 +1,5 @@
+Brand mark geometry from Lobe Icons (MIT), self-hosted in monochrome to inherit Bunkr tokens.
+chatgpt: https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/openai.svg
+claude: https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/claude.svg
+cursor: https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/cursor.svg
+License: https://github.com/lobehub/lobe-icons/blob/master/LICENSE
